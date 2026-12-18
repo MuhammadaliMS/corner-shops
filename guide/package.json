@@ -1,0 +1,19 @@
+{
+  "name": "corner-shops-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run check && node --experimental-strip-types build.ts",
+    "dev": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory ../.deploy/site"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

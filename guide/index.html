@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corner Shops — Blender scenes, prompts and Python | Zero Wing</title>
+  <meta name="description" content="Make a miniature street in Blender. Explore six two-shop dioramas, copy 24 AI prompts and download the editable Blender files with the Python used to build them.">
+  <meta name="theme-color" content="#faf8f2">
+  <link rel="canonical" href="https://zerowing.in/corner-shops/">
+  <meta property="og:title" content="Corner Shops · Six miniature Blender streets">
+  <meta property="og:description" content="Explore twelve shops, learn the prompts, and download the Blender models and Python source.">
+  <meta property="og:image" content="https://zerowing.in/corner-shops/paris.webp">
+  <meta property="og:url" content="https://zerowing.in/corner-shops/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="cube.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header class="page bar">
+    <a class="brand" href="https://zerowing.in/" aria-label="Zero Wing home">
+      <img src="cube.svg" width="35" height="35" alt="">Zero Wing
+    </a>
+    <nav aria-label="Project">
+      <a class="repo" href="__REPO__" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="action download" href="__COLLECTION__" aria-label="Download collection ZIP from GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 14v6h18v-6"/></svg>
+        <span>Download<span class="long"> collection</span></span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Corner Shops</h1>
+      <p>Build a tiny street in Blender. Explore six scenes, copy the prompts, or start with the editable files.</p>
+    </section>
+    <section class="gallery" aria-label="Explore the collection">
+      <button class="hero" id="expand" aria-label="Expand Paris render" aria-haspopup="dialog">
+        <img id="scene" src="paris.webp" alt="Paris bakery and florist in miniature" fetchpriority="high" width="2400" height="1920">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
+      </button>
+      <div class="caption">
+        <div class="label" aria-live="polite" aria-atomic="true"><h2 id="place">Paris</h2><p id="pair">Bakery &amp; florist</p></div>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Previous street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+          <button class="arrow" id="next" aria-label="Next street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Choose a street">__THUMBS__</div>
+      <a class="under single" id="single" href="__PARIS__">Download Paris .blend <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="teach" aria-label="Learn how to make the scene">
+      <div class="tabs" role="tablist" aria-label="Guide sections">
+        <button role="tab" id="prompts" aria-selected="true" aria-controls="promptPanel">Prompts</button>
+        <button role="tab" id="workflow" aria-selected="false" aria-controls="workflowPanel" tabindex="-1">Workflow</button>
+        <button role="tab" id="code" aria-selected="false" aria-controls="codePanel" tabindex="-1">Code</button>
+      </div>
+      <noscript>Read the <a class="under" href="__REPO__/blob/main/PROMPTS.md">full prompting guide on GitHub</a> or enable JavaScript to switch streets and copy prompts.</noscript>
+      <div role="tabpanel" id="promptPanel" aria-labelledby="prompts">
+        <div class="select"><select id="step" aria-label="Choose a prompt">__OPTIONS__</select></div>
+        <div class="well">
+          <div id="prompt" aria-live="polite">__FIRST__</div>
+          <div class="row">
+            <button class="action copy" id="copyPrompt">__COPY__<span aria-live="polite">Copy prompt</span></button>
+            <button class="under" id="nextStep">Next prompt →</button>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="workflowPanel" aria-labelledby="workflow" hidden>
+        <h3 id="how"></h3>
+        <ol class="instructions">
+          <li><b>Choose your starting point.</b> For the exact model, <a id="howDownload" class="under" href="__PARIS__">download the scene</a> and open it in Blender 5.2. Use <strong>Save As</strong> before editing. The two shops are grouped under West and East.</li>
+          <li><b>Ask for the first model.</b> In <button class="under" id="start">Prompts</button>, copy “Build the scene” into ChatGPT or Codex. Attach the <a class="under" id="example" href="paris.webp" target="_blank" rel="noopener">reference render</a>. Ask for one complete Blender 5.2 Python script using <code>bpy</code>.</li>
+          <li><b>Check each pass.</b> Review the script first. Run trusted code in a fresh Blender project under <strong>Scripting → New → Run Script</strong>. Render with <strong>F12</strong>. Share the result or the error in the same chat. Use the details and lighting prompts in order, then try a variation.</li>
+          <li><b>Rebuild from source.</b> For a repeatable result, extract the <a class="under" href="__COLLECTION__">complete ZIP</a> and open a terminal in the folder with <code>main.py</code>. The <button class="under" id="showCode">Code tab</button> has a preview command for this street.</li>
+        </ol>
+        <p class="note">These are teaching prompts based on the models. AI results vary. The downloads include the finished scenes and the code that made them.</p>
+      </div>
+      <div role="tabpanel" id="codePanel" aria-labelledby="code" hidden>
+        <div class="select"><select id="file" aria-label="Choose a source file"></select></div>
+        <div class="well compact">
+          <div class="row tight"><h3>Preview command</h3>
+            <select id="os" aria-label="Operating system"><option value="mac">macOS</option><option value="windows">Windows</option><option value="linux">Linux</option></select>
+          </div>
+          <p class="small">Extract the ZIP and run this from the folder containing <code>main.py</code>. Adjust Blender’s path if needed.</p>
+          <pre id="command"></pre>
+          <div class="row tight"><button class="under" id="copyCommand"><span aria-live="polite">Copy command</span></button><span class="small" id="output"></span></div>
+        </div>
+        <div class="row fileBar"><b id="filename"></b><a class="under" id="sourceLink" href="__REPO__" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+        <pre id="source" aria-label="Python source" tabindex="0"></pre>
+        <div class="row copyRow">
+          <button class="action copy" id="copyCode" disabled>__COPY__<span aria-live="polite">Copy code</span></button>
+          <a class="under" href="__REPO__/blob/main/README.md" target="_blank" rel="noopener">Setup guide ↗</a>
+        </div>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="page bar"><a class="brand" href="https://zerowing.in/">Zero Wing</a><button class="under" id="allRenders" aria-haspopup="dialog">View all renders ↗</button></footer>
+  <dialog id="lightbox" aria-label="Render viewer">
+    <div class="lightHead">
+      <button class="arrow" id="close" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      <h3 id="lightName">All storefronts</h3>
+      <a class="under" id="original" href="__REPO__/tree/main/renders" target="_blank" rel="noopener">Full PNG ↗</a>
+    </div>
+    <img id="large" alt="">
+    <div class="lightFoot">
+      <button id="prevImage" class="arrow" aria-label="Previous render">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="nextImage" class="arrow" aria-label="Next render">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
